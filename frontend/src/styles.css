@@ -1,0 +1,714 @@
+/* Neutral monochrome theme built on Tailwind CSS v4 semantic tokens. */
+@import "tailwindcss";
+@import "@fontsource-variable/figtree";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+:root {
+  --font-sans: "Figtree Variable", "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --radius: 0.45rem;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  ::selection {
+    background: color-mix(in oklch, var(--primary) 18%, transparent);
+  }
+}
+
+/* ── Shadow elevation tokens (Blade elevation and button shadows) ── */
+:root {
+  --shadow-border:
+    0 0 0 1px hsl(206 10% 29% / 0.12), 0 2px 4px 0 hsl(200 10% 18% / 0.06);
+  --shadow-elevated:
+    0 0 0 1px hsl(206 10% 29% / 0.12), 0 8px 24px -4px hsl(200 10% 18% / 0.12);
+  /* Blade's raised primary and secondary buttons. */
+  --shadow-button-primary:
+    inset 0 -1.5px 0 var(--primary), inset 0 0 0 0.5px var(--primary),
+    inset 0 1.5px 0 hsl(0 0% 100% / 0.18), inset 0 -2px 0 hsl(0 0% 100% / 0.18);
+  --shadow-button-secondary:
+    inset 0 -1px 0.5px hsl(0 0% 0% / 0.18), inset 0 0 0 1px var(--border),
+    inset 0 -1.5px 0 var(--border);
+  /* Slash surfaces: the card drop, popovers, and the frosted glass card. */
+  --shadow-card: 0 6px 24px 0 rgb(184 196 214 / 0.12);
+  --shadow-pop: 0 8px 24px 0 hsl(217 56% 17% / 0.12);
+  --glass-card: hsl(0 0% 100% / 0.62);
+  --glass-card-edge: hsl(0 0% 100% / 0.85);
+  --glass-card-shadow: 0 18px 50px -24px hsl(218 60% 40% / 0.28);
+  /* RazorSense blues, sampled by Slash from the shader's gradient maps. */
+  --razorsense-border: linear-gradient(110deg, var(--border), var(--muted-foreground), var(--border));
+  --razorsense-wash-from: var(--muted-foreground);
+  --razorsense-wash-via: var(--muted-foreground);
+  --razorsense-wash-to: transparent;
+  --ease-slash: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dark {
+  --shadow-card: 0 3px 12px 0 hsl(0 0% 0% / 0.18);
+  --shadow-pop: 0 8px 24px 0 hsl(0 0% 0% / 0.4);
+  --glass-card: hsl(210 8% 16% / 0.55);
+  --glass-card-edge: hsl(0 0% 100% / 0.06);
+  --glass-card-shadow: 0 18px 50px -24px hsl(0 0% 0% / 0.6);
+  --razorsense-border: linear-gradient(110deg, var(--border), var(--muted-foreground), var(--border));
+  --razorsense-wash-from: var(--muted-foreground);
+  --razorsense-wash-via: var(--muted-foreground);
+  --razorsense-wash-to: transparent;
+  --shadow-border: 0 0 0 1px hsl(207 4% 52% / 0.18), 0 2px 4px 0 hsl(0 0% 0% / 0.32);
+  --shadow-elevated:
+    0 0 0 1px hsl(207 4% 52% / 0.18), 0 8px 24px -4px hsl(0 0% 0% / 0.32);
+}
+
+/* ── Slash surfaces ─────────────────────────────────────── */
+/* Every page enters with one short rise. Set --beat to stagger a block. */
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+}
+.enter {
+  animation: enter 320ms var(--ease-slash) calc(var(--beat, 0) * 60ms) backwards;
+}
+
+/* Frosted glass, for a card that sits over RazorSense. */
+.glass-card {
+  background: var(--glass-card);
+  border: 1px solid var(--glass-card-edge);
+  box-shadow: var(--glass-card-shadow);
+  backdrop-filter: blur(20px) saturate(1.4);
+}
+
+/* The RazorSense ring: a gradient border, masked to the edge, with a soft
+   glow under it. It breathes slowly, as the Slash composer does. Only the
+   opacity moves, so the compositor runs it without a repaint on each frame. */
+@keyframes razorsense-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+.razorsense-ring {
+  position: relative;
+  isolation: isolate;
+}
+.razorsense-ring::before,
+.razorsense-ring::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--razorsense-border);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: razorsense-pulse 5s ease-in-out infinite;
+}
+.razorsense-ring::after {
+  filter: blur(6px);
+}
+.razorsense-ring:focus-within::before {
+  padding: 1.5px;
+}
+
+/* Slash's selected row: a RazorSense wash that fades out to the right. */
+.wash-link {
+  transition:
+    background-color 150ms ease-out,
+    color 150ms ease-out;
+}
+.wash-link:hover,
+.wash-link:focus-visible,
+.wash-link[aria-current] {
+  color: var(--foreground);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--razorsense-wash-from) var(--wash, 25%), transparent),
+    color-mix(in srgb, var(--razorsense-wash-via) var(--wash, 25%), transparent) 25%,
+    color-mix(in srgb, var(--razorsense-wash-to) var(--wash, 25%), transparent) 60%,
+    transparent 88%
+  );
+}
+.wash-link[aria-current] {
+  --wash: 40%;
+}
+
+/* ── Input focus glow ───────────────────────────────────── */
+.input-glow {
+  transition:
+    border-color 200ms ease-out,
+    box-shadow 200ms ease-out;
+}
+.input-glow:focus-visible {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(32, 40, 255, 0.16);
+}
+.dark .input-glow:focus-visible {
+  box-shadow: 0 0 0 3px rgba(129, 140, 255, 0.16);
+}
+
+/* ── Skeleton shimmer ───────────────────────────────────── */
+@keyframes shimmer {
+  0% {
+    background-position: -468px 0;
+  }
+  100% {
+    background-position: 468px 0;
+  }
+}
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--muted) 25%,
+    var(--border) 50%,
+    var(--muted) 75%
+  );
+  background-size: 800px 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+/* ── Dialog pop animations ──────────────────────────────── */
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+@keyframes dialog-out {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+}
+.dialog-content[data-state="open"] {
+  animation: dialog-in 250ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.dialog-content[data-state="closed"] {
+  animation: dialog-out 150ms ease-in forwards;
+}
+
+/* ── Sheet slide animations ──────────────────────────────── */
+@keyframes sheet-in-right {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes sheet-out-right {
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes sheet-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes sheet-out-left {
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes overlay-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes overlay-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+.sheet-overlay[data-state="open"] {
+  animation: overlay-fade-in 200ms ease-out;
+}
+.sheet-overlay[data-state="closed"] {
+  animation: overlay-fade-out 150ms ease-in forwards;
+}
+.sheet-right[data-state="open"] {
+  animation: sheet-in-right 300ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.sheet-right[data-state="closed"] {
+  animation: sheet-out-right 200ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+.sheet-left[data-state="open"] {
+  animation: sheet-in-left 300ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.sheet-left[data-state="closed"] {
+  animation: sheet-out-left 200ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+/* ── Grid card entrance stagger ─────────────────────────── */
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.stagger-grid > * {
+  animation: card-in 0.4s cubic-bezier(0.25, 0.4, 0.25, 1) both;
+  animation-delay: 300ms; /* fallback for cards beyond the explicit list */
+}
+.stagger-grid > :nth-child(1) {
+  animation-delay: 0ms;
+}
+.stagger-grid > :nth-child(2) {
+  animation-delay: 40ms;
+}
+.stagger-grid > :nth-child(3) {
+  animation-delay: 80ms;
+}
+.stagger-grid > :nth-child(4) {
+  animation-delay: 120ms;
+}
+.stagger-grid > :nth-child(5) {
+  animation-delay: 160ms;
+}
+.stagger-grid > :nth-child(6) {
+  animation-delay: 200ms;
+}
+.stagger-grid > :nth-child(7) {
+  animation-delay: 240ms;
+}
+.stagger-grid > :nth-child(8) {
+  animation-delay: 280ms;
+}
+.stagger-grid > :nth-child(9) {
+  animation-delay: 320ms;
+}
+.stagger-grid > :nth-child(10) {
+  animation-delay: 360ms;
+}
+.stagger-grid > :nth-child(11) {
+  animation-delay: 400ms;
+}
+.stagger-grid > :nth-child(12) {
+  animation-delay: 440ms;
+}
+.stagger-grid > :nth-child(13) {
+  animation-delay: 480ms;
+}
+.stagger-grid > :nth-child(14) {
+  animation-delay: 520ms;
+}
+.stagger-grid > :nth-child(15) {
+  animation-delay: 560ms;
+}
+.stagger-grid > :nth-child(16) {
+  animation-delay: 600ms;
+}
+/* Anything past 16 shares a bounded delay so it still animates in. */
+.stagger-grid > :nth-child(n + 17) {
+  animation-delay: 640ms;
+}
+
+/* ── Table row entrance stagger ─────────────────────────── */
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.stagger-rows > tr {
+  animation: row-in 0.3s cubic-bezier(0.25, 0.4, 0.25, 1) both;
+}
+.stagger-rows > tr:nth-child(1) {
+  animation-delay: 0ms;
+}
+.stagger-rows > tr:nth-child(2) {
+  animation-delay: 35ms;
+}
+.stagger-rows > tr:nth-child(3) {
+  animation-delay: 70ms;
+}
+.stagger-rows > tr:nth-child(4) {
+  animation-delay: 105ms;
+}
+.stagger-rows > tr:nth-child(5) {
+  animation-delay: 140ms;
+}
+.stagger-rows > tr:nth-child(6) {
+  animation-delay: 175ms;
+}
+.stagger-rows > tr:nth-child(7) {
+  animation-delay: 210ms;
+}
+.stagger-rows > tr:nth-child(8) {
+  animation-delay: 245ms;
+}
+.stagger-rows > tr:nth-child(9) {
+  animation-delay: 280ms;
+}
+.stagger-rows > tr:nth-child(10) {
+  animation-delay: 315ms;
+}
+.stagger-rows > tr:nth-child(11) {
+  animation-delay: 350ms;
+}
+.stagger-rows > tr:nth-child(12) {
+  animation-delay: 385ms;
+}
+/* Rows past 12 share a bounded delay so they still animate in. */
+.stagger-rows > tr:nth-child(n + 13) {
+  animation-delay: 420ms;
+}
+
+/* ── Mobile delights & touch polish ─────────────────────── */
+@media (hover: none) and (pointer: coarse) {
+  /* Kill the flashy grey tap highlight; we do our own feedback */
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Card/link tap feedback — a soft press that springs back */
+  a[class*="rounded"],
+  .group[class*="rounded"] {
+    transition:
+      transform 0.12s cubic-bezier(0.25, 0.4, 0.25, 1),
+      background-color 0.2s ease-out,
+      box-shadow 0.2s ease-out;
+  }
+  a[class*="rounded"]:active,
+  .group[class*="rounded"]:active {
+    transform: scale(0.98);
+  }
+
+  /* Momentum scrolling for scroll containers */
+  .overflow-y-auto,
+  .overflow-auto {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* ── Landing: the agent and people loop ─────────────────── */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+/* Both windows buzz at a handoff, like two phones that share a contact. */
+@keyframes buzz {
+  0%,
+  100% {
+    translate: 0;
+    rotate: 0deg;
+  }
+  20% {
+    translate: -2px 0;
+    rotate: -0.4deg;
+  }
+  40% {
+    translate: 2px 0;
+    rotate: 0.4deg;
+  }
+  60% {
+    translate: -1.5px 0;
+    rotate: -0.2deg;
+  }
+  80% {
+    translate: 1px 0;
+    rotate: 0.1deg;
+  }
+}
+.buzz {
+  animation: buzz 180ms linear 3;
+}
+
+/* The wind: streaks rush from the sender to the receiver. They run down on
+   small screens, where the windows stack, and across on wide ones. */
+.wind {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+}
+.wind[data-reverse] {
+  scale: 1 -1;
+}
+.wind > i {
+  position: absolute;
+  top: 0;
+  left: var(--at);
+  width: 1.5px;
+  height: var(--length);
+  border-radius: 1px;
+  background: linear-gradient(transparent, var(--primary));
+  filter: drop-shadow(0 0 3px var(--primary));
+  animation: wind-down 520ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes wind-down {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  25% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(100cqh);
+  }
+}
+@keyframes wind-across {
+  from {
+    opacity: 0;
+    transform: translateX(-100%) rotate(var(--tilt));
+  }
+  25% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(100cqw) rotate(var(--tilt));
+  }
+}
+@media (min-width: 48rem) {
+  .wind[data-reverse] {
+    scale: -1 1;
+  }
+  .wind > i {
+    top: var(--at);
+    left: 0;
+    width: var(--length);
+    height: 1.5px;
+    background: linear-gradient(to right, transparent, var(--primary));
+    animation-name: wind-across;
+  }
+}
+
+/* A text selection that grows across the words, as a mouse drags. */
+.select-sweep {
+  background: linear-gradient(
+      color-mix(in srgb, var(--primary) 24%, transparent),
+      color-mix(in srgb, var(--primary) 24%, transparent)
+    )
+    no-repeat;
+  animation: select-sweep 450ms ease-out both;
+}
+@keyframes select-sweep {
+  from {
+    background-size: 0 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+/* Respect reduced-motion preferences everywhere */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* A short, anchored entrance; Radix keeps the menu mounted for its softer exit. */
+@keyframes reaction-picker-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes reaction-picker-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+}
+.comment-reaction-picker {
+  transform-origin: var(--radix-dropdown-menu-content-transform-origin);
+}
+.comment-reaction-picker[data-state="open"] {
+  animation: reaction-picker-in 140ms ease-out;
+}
+.comment-reaction-picker[data-state="closed"] {
+  animation: reaction-picker-out 90ms ease-in;
+}
+
+/* Tooltips wait for deliberate hover, then settle gently beside their trigger. */
+.icon-tooltip {
+  --tooltip-enter-y: -3px;
+}
+.icon-tooltip[data-side="top"] {
+  --tooltip-enter-y: 3px;
+}
+.icon-tooltip[data-state="delayed-open"],
+.icon-tooltip[data-state="instant-open"] {
+  animation: icon-tooltip-in 140ms ease-out;
+}
+.icon-tooltip[data-state="closed"] {
+  animation: icon-tooltip-out 100ms ease-in;
+}
+@keyframes icon-tooltip-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--tooltip-enter-y));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes icon-tooltip-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Non-blocking design revision activity. Motion is decorative; status is real. */
+.revision-activity{position:fixed;z-index:45;bottom:24px;left:24px;width:min(360px,calc(100vw - 32px));padding:1px;overflow:hidden;border-radius:20px;box-shadow:0 16px 60px #0003;isolation:isolate}
+.revision-activity__rim{position:absolute;inset:-180px;background:conic-gradient(from 0deg,transparent 0deg,#a78bfa 70deg,#38bdf8 120deg,transparent 180deg,#f0abfc 260deg,transparent 320deg);animation:revision-orbit 7s linear infinite;z-index:-1}
+.revision-activity__body{border-radius:19px;background:var(--card);color:var(--foreground);padding:16px}
+.revision-activity__toggle{display:flex;align-items:center;gap:9px;width:100%;text-align:left;cursor:pointer;border-radius:6px}
+.revision-activity__toggle:focus-visible{outline:2px solid var(--primary);outline-offset:4px}
+.revision-activity__spark{display:grid;place-items:center;color:#a78bfa;animation:revision-breathe 3s ease-in-out infinite}
+.revision-activity__heading{font-size:13px;font-weight:600;flex:1}
+.revision-activity__time{font-size:11px;font-variant-numeric:tabular-nums;color:var(--muted-foreground)}
+.revision-activity__preview{position:relative;overflow:hidden;border:1px solid var(--border);border-radius:10px;margin:16px 0;background:linear-gradient(135deg,#8b5cf60c,#38bdf810);height:126px;padding:12px 32px}
+.revision-activity__mini{height:120px;display:flex;gap:12px;padding:12px;border:1px solid #a78bfa30;background:var(--card);border-radius:8px;transform:perspective(600px) rotateX(8deg) rotateY(-8deg);animation:revision-float 6s ease-in-out infinite}
+.revision-activity__sidebar{width:27px;display:flex;flex-direction:column;gap:9px;border-right:1px solid var(--border);padding-right:8px}
+.revision-activity i{display:block;background:#a78bfa35;border-radius:3px}
+.revision-activity__sidebar i{height:7px;animation:revision-breathe 3s ease-in-out infinite}
+.revision-activity__content{flex:1}.revision-activity__title{height:7px;width:58%;margin-bottom:10px}
+.revision-activity__cards{display:flex;gap:6px}.revision-activity__cards i{flex:1;height:19px;animation:revision-build 3s ease-in-out infinite}.revision-activity__cards i:nth-child(2){animation-delay:.25s;background:#38bdf830}.revision-activity__cards i:nth-child(3){animation-delay:.5s;background:#f0abfc30}
+.revision-activity__chart{display:flex;align-items:flex-end;gap:6px;height:33px;margin-top:6px}.revision-activity__chart i{flex:1;height:80%;background:linear-gradient(#a78bfa90,#38bdf825);transform-origin:bottom;animation:revision-bars 3s ease-in-out infinite alternate}.revision-activity__chart i:nth-child(2n){height:50%;animation-delay:-1s}.revision-activity__chart i:nth-child(3n){height:95%;animation-delay:-2s}
+.revision-activity__line{height:4px;margin-top:6px;width:85%}.revision-activity__line:last-child{width:65%}
+.revision-activity__scan{position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#a78bfa22 45%,#38bdf824 50%,transparent 65%);transform:translateX(-100%);animation:revision-scan 4s ease-in-out infinite;pointer-events:none}
+.revision-activity__status{display:flex;gap:7px;align-items:baseline;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.revision-activity__dot{width:6px;height:6px;background:#a78bfa;border-radius:50%;flex-shrink:0;animation:revision-breathe 2s ease-in-out infinite}
+.revision-activity__note{font-size:11px;line-height:1.6;color:var(--muted-foreground);margin:6px 0 0 13px}
+@keyframes revision-orbit{to{transform:rotate(360deg)}}
+@keyframes revision-breathe{50%{opacity:.4}}
+@keyframes revision-build{0%,100%{opacity:.45;transform:translateY(2px)}50%{opacity:1;transform:translateY(0)}}
+@keyframes revision-bars{from{transform:scaleY(.45)}to{transform:scaleY(1)}}
+@keyframes revision-float{50%{transform:perspective(600px) rotateX(4deg) rotateY(4deg) translateY(-3px)}}
+@keyframes revision-scan{60%,100%{transform:translateX(100%)}}
+@media(max-width:640px){.revision-activity{left:16px;bottom:16px}}
+@media(prefers-reduced-motion:reduce){.revision-activity *{animation:none!important}.revision-activity__scan{display:none}}
